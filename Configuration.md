@@ -40,6 +40,8 @@ First off, the latest config can be found [here](https://github.com/SparklingCom
 
   **Note 2:** Perhaps in the future a check will be introduced to make sure this config is valid.
 
+  _If you do not wish to worry about these things, it is recommended you leave this setting to its default value._
+
 
 * `log-to-console: true` - This setting determines whether or not to log to console when backups are performed successfully. If a backup fails, the plugin will log it regardless of whether this option is set to true or false. It is recommended that you set this to `true` for logging completeness, especially since the plugin interacts with your filesystem.
 
