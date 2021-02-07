@@ -7,4 +7,4 @@
 * [GitHub Issues](https://github.com/SparklingComet/AutoBackup/issues)
 * [SpigotMC discussion page](https://www.spigotmc.org/threads/autobackup.485357/)
 * [License](https://github.com/SparklingComet/AutoBackup/blob/master/LICENSE)
-* [Usage Statistics](https://www.spigotmc.org/threads/autobackup.485357/)
+* [Usage Statistics](https://bstats.org/plugin/bukkit/AutoBackup/10087)
