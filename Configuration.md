@@ -4,7 +4,7 @@ This page contains the default settings of each config option, as well as the de
 
 First off, the latest config can be found [here](https://github.com/SparklingComet/AutoBackup/blob/master/src/main/resources/config.yml). The following contains a list of all possible settings in the latest plugin version and their default values, as well as when they were added.
 
-It should be noted, that although the plugin was designed with safety and performance in mind, incorrect usage can cause problems. The author(s) is/are not responsible for any damage(s) and the plugin comes with no warranty. Please read the documentation carefully when in doubt!
+**It should be noted, that although the plugin was designed with safety and performance in mind, incorrect usage can cause problems. The author(s) is/are not responsible for any damage(s) and the plugin comes with no warranty. Please read the documentation carefully when in doubt!**
 
 ## Settings
 
