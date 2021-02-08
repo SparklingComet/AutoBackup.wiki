@@ -1,0 +1,1 @@
+© 2021 [SparklingComet](https://github.com/SparklingComet) | [Apache License v2.0](https://github.com/SparklingComet/AutoBackup/blob/master/LICENSE)
