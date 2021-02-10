@@ -8,6 +8,12 @@ First off, the latest config can be found [here](https://github.com/SparklingCom
 
 **It should be noted, that although the plugin was designed with safety and performance in mind, incorrect usage can cause problems. The author(s) is/are not responsible for any damage(s) and the plugin comes with no warranty. Please read the documentation carefully when in doubt!**
 
+## Contents
+* [Settings](#settings)
+  * [Current settings](#current-settings)
+  * [Past settings](#past-settings)
+* [Mode configuration](#backup-modes)
+
 ## Settings
 
 ### Current settings
@@ -68,3 +74,5 @@ backup-log:
 ### Past Settings
 
 These settings are no longer present in the latest version and are described here in case you are running an old version of the plugin, in which case it is highly recommended that you update ([download link](https://www.spigotmc.org/resources/autobackup.88209/)) or, if that is not possible due to an incompatibility, please notify the author by posting an [issue](https://github.com/SparklingComet/AutoBackup/issues) (preferred) or, if you do not wish to open a GitHub account, reply to the plugin's [discussion thread](https://www.spigotmc.org/threads/autobackup.485357/) on SpigotMC.org.
+
+## Backup Modes
