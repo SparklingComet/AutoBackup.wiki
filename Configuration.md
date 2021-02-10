@@ -4,6 +4,8 @@ This page contains the default settings of each config option, as well as the de
 
     https://docs.ansible.com/ansible/latest/reference_appendices/YAMLSyntax.html
 
+Please take notice of the fact that whitespace is important, and messing up the indentation can and will cause the config to not work properly.
+
 First off, the latest config can be found [here](https://github.com/SparklingComet/AutoBackup/blob/master/src/main/resources/config.yml). The following contains a list of all possible settings in the latest plugin version and their default values, as well as when they were added.
 
 **It should be noted, that although the plugin was designed with safety and performance in mind, incorrect usage can cause problems. The author(s) is/are not responsible for any damage(s) and the plugin comes with no warranty. Please read the documentation carefully when in doubt!**
@@ -76,3 +78,58 @@ backup-log:
 These settings are no longer present in the latest version and are described here in case you are running an old version of the plugin, in which case it is highly recommended that you update ([download link](https://www.spigotmc.org/resources/autobackup.88209/)) or, if that is not possible due to an incompatibility, please notify the author by posting an [issue](https://github.com/SparklingComet/AutoBackup/issues) (preferred) or, if you do not wish to open a GitHub account, reply to the plugin's [discussion thread](https://www.spigotmc.org/threads/autobackup.485357/) on SpigotMC.org.
 
 ## Backup Modes
+
+A backup mode is just a preconfigured way to perform a backup. A mode is linked to a folder (or subfolder) of your Minecraft server, along with a few useful settings, which we will describe below. All modes are configured within the `backup-modes` node of the `config.yml` file. The default configuration is
+
+```
+backup-modes:
+  - name: 'everything'
+    dir: '/'
+    allow-manual: true
+    schedule: 0
+    compression: 0
+
+  - name: 'plugins'
+    dir: '/plugins'
+    allow-manual: false
+    schedule: 0
+    compression: 0
+
+  - name: 'overworld'
+    dir: '/world'
+    allow-manual: true
+    schedule: 720
+    compression: 0
+
+  - name: 'nether'
+    dir: '/world_nether'
+    allow-manual: true
+    schedule: 1440
+    compression: 0
+
+  - name: 'end'
+    dir: '/world_the_end'
+    allow-manual: true
+    schedule: 2880
+    compression: 0
+```
+
+**Note:** These are just (working) examples! You should add and tweak the ones you need and get rid of those you do not need. In particular, the backup `everything` is extremely inefficient and can take very long times (more about this topic below). It is therefore highly discouraged. You should rather setup separate smaller backups, ie. one for plugin data, one for each world, etc.
+
+This structure is a list of dictionaries, and every mode is a list item which starts with a dash (`-`). For every mode, the same settings are available:
+
+* `name` - This is just the name of the backup mode, to be used when actually performing this backup. It is the very string that should be used in the `default-modes` setting (see above), as well as when performing a backup manually by executing the `/backup take <name>` command. This string can be chosen freely, although it should not contain spaces as that will break the `/backup take` command (but not the mode scheduler). It is also recommended that you avoid the name `default`, as this can cause confusion. If you understand how the plugin works, however, there is no technical reason why you should abstain from using `default` as a mode name.
+
+* `dir` - This is the path of the directory (folder) you wish to back up. It is a _relative_ path, relative to the root directory, which can be either the Minecraft server root (default behaviour) or the actual system root of your machine, depending on how you configured the `relative-paths` setting (see above). You can specify the root itself (`/`), as well as any subpaths, such as `/world`, `/world_nether/data`. It is recommended not to use `/`, because it can have a rather long backup time and a large size, depending on the server size. Furthermore, things such as world folders should be backed up more frequently than the plugins folder or the files in the root directory, such as the banned list or whitelist or op list. Hence why it is recommended that you set up several smaller backups, potentially with different scheduled intervals (see `schedule` setting).
+
+* `allow-manual` - This determines whether players can manually take this backup using the `/backup take <name>` command, or whether this mode is solely intended for automatic scheduled backups. If the `allow-force-console` option is set to `true`, the console itself can override this setting, as in manually take backups with `allow-manual: false`, otherwise the console itself is also prevented from doing that. In principle, this setting is intended to provide a way to stop admins from messing with backups, and let the automatic backup scheduler take care of everything. Whether you wish for the console to be able to override this is a matter of taste and/or convenience.
+
+* `schedule` - This option manages the automatic backup scheduler. If set to `0` or negative, this mode will not be scheduled at all and can only be triggered by using the in-game command `/backup take <name>`. Otherwise, if set to a positive integer, this decides the interval of the scheduled backups, in _minutes_.
+
+  **Note:** Decimals are not (yet) supported, as such, things like 1.5 (minutes) will not work properly. Nevertheless this should not be a problem, as backups are not supposed to be taken _that_ frequently that fractions of 1 minute become relevant.
+
+* `compression` - Specifies the compression level. Higher compression levels yield smaller backup file disk sizes, however it takes longer to actually perform the entire backup. As such, you are encouraged to experiment and find the best suited combination. Possible values for this setting are:
+
+  `-1` (No compression); `0` (Default Compression); `1` (Best speed); `2` (Best Compression).
+
+  **Note:** Experimental results show that options `0` and `1` can yield very similar results, although `0` has very slightly better compression and `1` has very slightly better speed. It is still possible that larger backup sizes lead to a divergence between these two as data entropy is expected to be larger.
