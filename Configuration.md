@@ -11,10 +11,17 @@ First off, the latest config can be found [here](https://github.com/SparklingCom
 **It should be noted, that although the plugin was designed with safety and performance in mind, incorrect usage can cause problems. The author(s) is/are not responsible for any damage(s) and the plugin comes with no warranty. Please read the documentation carefully when in doubt!**
 
 ## Contents
+* [Config versions](#config-versions)
 * [Settings](#settings)
   * [Current settings](#current-settings)
   * [Past settings](#past-settings)
 * [Mode configuration](#backup-modes)
+
+## Config versions
+
+Server administrators should note, that whenever the plugin is updated, unless the previous configuration is deleted, the plugin will not be able to generate the new settings within the config file. This behaviour is not a bug and is there because of the way the Bukkit API handles configuration files. Indeed, the config file will only be generated if a file with the appropriate name does _not_ exist within the plugin's data directory. If you keep an old config around, this condition is not met. When that happens, potential configuration settings that were introduced by the updated version that you are installing do not manifest within the configuration file.
+
+In order to deal with that, AutoBackup will default those "missing" settings to the ones within the default configuration. As such, no harm is done, however the administrators might not be able to customise the new features by tweaking the new config settings. Therefore it is recommended that administrators make a copy of their (outdated) custom configuration and delete the original file so that AutoBackup can regenerate the updated default config. After that, it is possible to copy over the settings from the old file and tweak the new ones.
 
 ## Settings
 
