@@ -60,17 +60,21 @@ First off, the latest config can be found [here](https://github.com/SparklingCom
 * `allow-force-console: true` - **(v1.0-1.1)** - This setting determines whether the console is allowed to perform a backup even if the manual trigger option for the backup (`allow-manual` option, see backup modes) is disabled. Basically, this decides whether the console should be allowed to bypass settings that are meant to stop admins from performing unwanted in-game commands.
 
 
-* The next setting is a multiple-line block (see below). This feature was requested by a user, and consists in the file-logging of backups. If `enable` is set to `true`, then all backups that are performed are logged to a file called `backup-log.txt`, which resides within the backups directory specified by the `backup-dir` option. `log-entity` determines whether the entity (player or console) who performs the backup should be logged as well, the default being true since server owners might find it interesting to know who performed an unexpected backup. The options `log-success` and `log-failure` determine whether successful and unsuccessful backups should be logged, respectively. If they are both set to `false`, nothing is logged, regardless of whether `enable` is set to `true` or `false`. An example `backup-log.txt` file can be found [here - LINK SOON]() (taken from my test server).
+* The next setting is a multiple-line block (see below):
+
+  ```
+  backup-log:
+    enable: true
+    log-entity: true
+    log-success: true
+    log-failure: true`
+  ```
+
+  This feature was requested by a user, and consists in the file-logging of backups. If `enable` is set to `true`, then all backups that are performed are logged to a file called `backup-log.txt`, which resides within the backups directory specified by the `backup-dir` option. `log-entity` determines whether the entity (player or console) who performs the backup should be logged as well, the default being true since server owners might find it interesting to know who performed an unexpected backup. The options `log-success` and `log-failure` determine whether successful and unsuccessful backups should be logged, respectively. If they are both set to `false`, nothing is logged, regardless of whether `enable` is set to `true` or `false`. An example `backup-log.txt` file can be found [here - LINK SOON]() (taken from my test server).
 
   **Note:** This feature has nothing to do with the feature tied to the `log-to-console` setting: that one logs to the _console_, this one to a _file_. The settings are completely independent from each other.
 
-```
-backup-log:
-  enable: true
-  log-entity: true
-  log-success: true
-  log-failure: true`
-```
+
 
 
 ### Past Settings
@@ -88,30 +92,49 @@ backup-modes:
     allow-manual: true
     schedule: 0
     compression: 0
+    recursive: true
+
+  - name: 'server-data'
+    dir: '/'
+    allow-manual: true
+    schedule: 0
+    compression: 0
+    recursive: false
 
   - name: 'plugins'
     dir: '/plugins'
     allow-manual: false
     schedule: 0
     compression: 0
+    recursive: true
+
+  - name: 'plugin-jars'
+    dir: '/plugins'
+    allow-manual: false
+    schedule: 0
+    compression: 0
+    recursive: false
 
   - name: 'overworld'
     dir: '/world'
     allow-manual: true
     schedule: 720
     compression: 0
+    recursive: true
 
   - name: 'nether'
     dir: '/world_nether'
     allow-manual: true
     schedule: 1440
     compression: 0
+    recursive: true
 
   - name: 'end'
     dir: '/world_the_end'
     allow-manual: true
     schedule: 2880
     compression: 0
+    recursive: true
 ```
 
 **Note:** These are just (working) examples! You should add and tweak the ones you need and get rid of those you do not need. In particular, the backup `everything` is extremely inefficient and can take very long times (more about this topic below). It is therefore highly discouraged. You should rather setup separate smaller backups, ie. one for plugin data, one for each world, etc.
@@ -133,3 +156,17 @@ This structure is a list of dictionaries, and every mode is a list item which st
   `-1` (No compression); `0` (Default Compression); `1` (Best speed); `2` (Best Compression).
 
   **Note:** Experimental results show that options `0` and `1` can yield very similar results, although `0` has very slightly better compression and `1` has very slightly better speed. It is still possible that larger backup sizes lead to a divergence between these two as data entropy is expected to be larger.
+
+* `recursive` - **(1.2.0)** - Specifies whether or not to back the folder up recursively, as in include the files within subdirectories of the given directory. If set to `false`, only the files at the top sublevel of the given path are backed up.
+
+  **Example:** If you have a filesystem that looks like this:
+
+  ```
+  /
+    plugins/
+      AutoBackup/
+          config.yml
+      AutoBackup.jar
+  ```
+
+  and you set `dir` to plugins, then using `recursive: false` (see example mode `plugin-jars` results in the backup archive containing only `AutoBackup.jar`, and `recursive: true` (see example mode `plugins`) results in the inclusion of the file `AutoBackup/config.yml`.
