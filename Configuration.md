@@ -60,7 +60,7 @@ First off, the latest config can be found [here](https://github.com/SparklingCom
 * `allow-force-console: true` - **(v1.0-1.1)** - This setting determines whether the console is allowed to perform a backup even if the manual trigger option for the backup (`allow-manual` option, see backup modes) is disabled. Basically, this decides whether the console should be allowed to bypass settings that are meant to stop admins from performing unwanted in-game commands.
 
 
-* The next setting is a multiple-line block (see below):
+* The next setting (`backup-log`, added in **v1.1.0**) is a multiple-line block (see below):
 
   ```
   backup-log:
@@ -74,8 +74,9 @@ First off, the latest config can be found [here](https://github.com/SparklingCom
 
   **Note:** This feature has nothing to do with the feature tied to the `log-to-console` setting: that one logs to the _console_, this one to a _file_. The settings are completely independent from each other.
 
+* `allow-players-purge: false` - **(v1.2.0)** - Determines whether _admins_ should be able to purge _all past backups_ using the `/backup purge` command (requires the permission node `autobackup.purge`). If set to false, this command cannot be used by in-game players regardless of other permissions and/or operator status.
 
-
+* `allow-console-purge: false` - **(v1.2.0)** - Determines whether _the console_ should be able to purge _all past backups_ using the `/backup purge` command (requires the permission node `autobackup.purge`). If set to false, this command cannot be used by the console.
 
 ### Past Settings
 
