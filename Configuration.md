@@ -83,7 +83,7 @@ In order to deal with that, AutoBackup will default those "missing" settings to 
 
 * `allow-players-purge: false` - **(v1.2.0)** - Determines whether _admins_ should be able to purge _all past backups_ using the `/backup purge` command (requires the permission node `autobackup.purge`). If set to false, this command cannot be used by in-game players regardless of other permissions and/or operator status.
 
-* `allow-console-purge: false` - **(v1.2.0)** - Determines whether _the console_ should be able to purge _all past backups_ using the `/backup purge` command (requires the permission node `autobackup.purge`). If set to false, this command cannot be used by the console.
+* `allow-console-purge: true` - **(v1.2.0)** - Determines whether _the console_ should be able to purge _all past backups_ using the `/backup purge` command (requires the permission node `autobackup.purge`). If set to false, this command cannot be used by the console.
 
 ### Past Settings
 
